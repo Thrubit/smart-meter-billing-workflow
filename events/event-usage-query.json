@@ -1,0 +1,9 @@
+{
+  "meterId": "MTR-00294817",
+  "accountId": "acct_3f8a1b22",
+  "currentReading": 14872.4,
+  "previousReading": 14415.6,
+  "readingDate": "2024-10-01T07:00:00Z",
+  "unit": "kWh",
+  "historicalAverageUsage": 430
+}

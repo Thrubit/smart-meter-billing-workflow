@@ -1,0 +1,18 @@
+{
+  "meterId": "MTR-00294817",
+  "accountId": "acct_3f8a1b22",
+  "serviceAddress": "88 Birchwood Ave, Portland, OR 97201",
+  "outageId": "OTG-2024-10-04-0081",
+  "outageType": "UNPLANNED_OUTAGE",
+  "reportedAt": "2024-10-04T14:22:00Z",
+  "reportedBy": "GRID_MONITORING_SYSTEM",
+  "affectedPhases": ["A", "B"],
+  "estimatedRestoreTime": "2024-10-04T16:00:00Z",
+  "currentReading": 14872.4,
+  "previousReading": 14415.6,
+  "readingDate": "2024-10-04T14:22:00Z",
+  "unit": "kWh",
+  "email": "taylor.nguyen@example.com",
+  "phoneNumber": "+14085550123",
+  "historicalAverageUsage": 430
+}

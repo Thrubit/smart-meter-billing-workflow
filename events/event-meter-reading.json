@@ -1,0 +1,18 @@
+{
+  "meterId": "MTR-00294817",
+  "accountId": "acct_3f8a1b22",
+  "customerName": "Taylor Nguyen",
+  "email": "taylor.nguyen@example.com",
+  "phoneNumber": "+14085550123",
+  "serviceAddress": "88 Birchwood Ave, Portland, OR 97201",
+  "currentReading": 14872.4,
+  "previousReading": 14415.6,
+  "readingDate": "2024-10-01T07:00:00Z",
+  "billingPeriodStart": "2024-09-01T07:00:00Z",
+  "unit": "kWh",
+  "meterType": "SMART_AMI",
+  "tariffCode": "RES_TIME_OF_USE",
+  "paymentMethod": "DIRECT_DEBIT",
+  "historicalAverageUsage": 430,
+  "readingSource": "AUTOMATED"
+}

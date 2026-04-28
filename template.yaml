@@ -1,0 +1,88 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Thrubit Smart Meter Billing Workflow Sample — Energy
+
+Resources:
+  ValidateMeterReadingFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: lambdas/
+      Handler: validate-meter-reading.handler
+      Runtime: nodejs18.x
+      Timeout: 10
+
+  CheckMeterStatusFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: lambdas/
+      Handler: check-meter-status.handler
+      Runtime: nodejs18.x
+      Timeout: 10
+
+  CalculateUsageFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: lambdas/
+      Handler: calculate-usage.handler
+      Runtime: nodejs18.x
+      Timeout: 10
+
+  DetectAnomalyFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: lambdas/
+      Handler: detect-anomaly.handler
+      Runtime: nodejs18.x
+      Timeout: 10
+
+  GenerateBillFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: lambdas/
+      Handler: generate-bill.handler
+      Runtime: nodejs18.x
+      Timeout: 10
+
+  ProcessPaymentFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: lambdas/
+      Handler: process-payment.handler
+      Runtime: nodejs18.x
+      Timeout: 10
+
+  NotifyCustomerFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: lambdas/
+      Handler: notify-customer.handler
+      Runtime: nodejs18.x
+      Timeout: 10
+
+  MeterBillingPipeline:
+    Type: AWS::Serverless::StateMachine
+    Properties:
+      Name: MeterBillingPipeline
+      Description: Full end-to-end smart meter billing pipeline. Validates incoming meter readings, checks meter hardware status, calculates energy usage with peak/off-peak breakdown, runs anomaly detection and usage analysis in parallel, generates the customer bill, processes payment, and notifies the customer.
+      DefinitionUri: statemachines/meter-billing-pipeline.asl.json
+
+  BulkMeterProcessing:
+    Type: AWS::Serverless::StateMachine
+    Properties:
+      Name: BulkMeterProcessing
+      Description: Processes an array of smart meter readings concurrently using a Map state (max concurrency 5). Each reading is independently validated, usage-calculated, and anomaly-checked before bill generation or flagging for manual review.
+      DefinitionUri: statemachines/bulk-meter-processing.asl.json
+
+  OutageRecovery:
+    Type: AWS::Serverless::StateMachine
+    Properties:
+      Name: OutageRecovery
+      Description: Handles end-to-end outage recovery for a service address. Validates the outage report, enforces a cooling-off Wait for grid stabilization, runs concurrent meter-status and anomaly checks in a Parallel state, then restores service and notifies the customer or fails with a structured error.
+      DefinitionUri: statemachines/outage-recovery.asl.json
+
+  ExpressUsageQuery:
+    Type: AWS::Serverless::StateMachine
+    Properties:
+      Name: ExpressUsageQuery
+      Description: Low-latency EXPRESS workflow for real-time energy usage queries. Validates the meter, calculates current usage immediately, and runs an anomaly screen before returning the live usage data with a short propagation Wait for telemetry sync.
+      DefinitionUri: statemachines/express-usage-query.asl.json

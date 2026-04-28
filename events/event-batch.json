@@ -1,0 +1,40 @@
+{
+  "batchId": "BATCH-2024-1001-0001",
+  "submittedBy": "mdm-pipeline@utility.internal",
+  "submittedAt": "2024-10-01T08:00:00Z",
+  "readings": [
+    {
+      "meterId": "MTR-00294817",
+      "accountId": "acct_3f8a1b22",
+      "currentReading": 14872.4,
+      "previousReading": 14415.6,
+      "readingDate": "2024-10-01T07:00:00Z",
+      "billingPeriodStart": "2024-09-01T07:00:00Z",
+      "unit": "kWh",
+      "tariffCode": "RES_TIME_OF_USE",
+      "historicalAverageUsage": 430
+    },
+    {
+      "meterId": "MTR-00381204",
+      "accountId": "acct_7c4e9d11",
+      "currentReading": 28104.0,
+      "previousReading": 26950.5,
+      "readingDate": "2024-10-01T07:05:00Z",
+      "billingPeriodStart": "2024-09-01T07:05:00Z",
+      "unit": "kWh",
+      "tariffCode": "COM_STANDARD",
+      "historicalAverageUsage": 1100
+    },
+    {
+      "meterId": "MTR-00519033",
+      "accountId": "acct_9a2f6c45",
+      "currentReading": 6210.8,
+      "previousReading": 6001.2,
+      "readingDate": "2024-10-01T07:10:00Z",
+      "billingPeriodStart": "2024-09-01T07:10:00Z",
+      "unit": "kWh",
+      "tariffCode": "RES_STANDARD",
+      "historicalAverageUsage": 380
+    }
+  ]
+}
